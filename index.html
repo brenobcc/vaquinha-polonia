@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vaquinha: Erasmus 2027 na Polônia</title>
+  <meta name="description" content="Vaquinha para o meu intercâmbio Erasmus+ na Polônia em 2027. Veja a meta, as etapas da viagem e a prestação de contas. Doe via Pix.">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Vaquinha: Erasmus 2027 na Polônia">
+  <meta property="og:description" content="Ajude meu intercâmbio na Polônia. Doe via Pix.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+</head>
+<body id="top">
+
+  <nav class="navbar bg-white border-bottom">
+    <div class="container-xl">
+      <a class="navbar-brand m-0" href="#top"><img src="./assets/favicon.svg" alt="" width="24" height="24" class="me-1 align-text-bottom"> Erasmus 2027 · Rumo à Polônia</a>
+    </div>
+  </nav>
+  <div class="faixa-cores" aria-hidden="true"></div>
+
+  <main class="container-xl py-4 py-lg-5">
+
+    <div class="alert alert-warning small" id="aviso-exemplo" role="note" hidden>
+      Este site está mostrando <strong>dados de exemplo</strong>. Configure os links da planilha em
+      <code>data/config.json</code> para exibir os valores reais.
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Coluna esquerda: apresentação, meta, contagem e Pix -->
+      <div class="col-12 col-lg-5">
+
+        <div class="coluna-adesiva">
+          <h1 class="h3 mb-2">Vaquinha para o meu intercâmbio na Polônia</h1>
+
+          <!-- EDITE AQUI: apresentação -->
+          <p class="text-secondary mb-3">
+            Olá! Eu sou o <strong data-config="nome">Breno</strong> e fui aprovado para um semestre de
+            intercâmbio pelo <strong>Erasmus+</strong> na <strong>Polônia</strong>.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+          </p>
+
+          <p class="text-secondary mb-4">
+            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. <strong>Qualquer valor ajuda!</strong>
+            Cada real doado aparece na <a href="#contas">prestação de contas</a>.
+          </p>
+
+          <div class="card mb-3">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-baseline">
+                <span class="small text-secondary">Arrecadado</span>
+                <span class="small text-secondary">Meta: <span data-resumo="meta">—</span></span>
+              </div>
+              <div class="fs-2 fw-semibold" data-resumo="arrecadado">—</div>
+
+              <div class="progress my-3" role="progressbar" aria-label="Progresso da arrecadação"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-bar" data-resumo="barra" style="width: 0%"></div>
+              </div>
+
+              <div class="d-flex justify-content-between small text-secondary">
+                <span data-resumo="percentual">0%</span>
+                <span>Faltam <span data-resumo="restante">—</span></span>
+              </div>
+
+              <div class="d-flex justify-content-between small text-secondary border-top mt-3 pt-2">
+                <span>Já gasto: <span class="text-body" data-resumo="gasto">—</span></span>
+                <span>Saldo em caixa: <span class="text-body" data-resumo="saldo">—</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <div class="card-body">
+              <h2 class="h6 mb-2">Contagem regressiva para o embarque</h2>
+              <p class="small text-secondary mb-2" id="contagem-data" aria-live="polite"></p>
+              <div class="contagem" aria-hidden="true">
+                <div class="contagem-bloco"><span class="contagem-valor" data-contagem="dias">0</span><span class="contagem-rotulo">dias</span></div>
+                <div class="contagem-bloco"><span class="contagem-valor" data-contagem="horas">00</span><span class="contagem-rotulo">horas</span></div>
+                <div class="contagem-bloco"><span class="contagem-valor" data-contagem="minutos">00</span><span class="contagem-rotulo">min</span></div>
+                <div class="contagem-bloco"><span class="contagem-valor" data-contagem="segundos">00</span><span class="contagem-rotulo">seg</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="doar">
+            <div class="card-body">
+              <h2 class="h5 mb-3">Doar via Pix</h2>
+
+              <div class="text-center mb-3">
+                <img id="pix-qr" src="./assets/pix-qrcode-exemplo.svg" alt="QR Code para doação via Pix" class="img-fluid border rounded">
+                <p class="small text-secondary mt-2 mb-0">Aponte a câmera do app do seu banco</p>
+              </div>
+
+              <label class="form-label small text-secondary mb-1" for="pix-chave">Chave Pix</label>
+              <div class="input-group input-group-sm mb-3">
+                <input class="form-control font-monospace" id="pix-chave" type="text" readonly>
+                <button class="btn btn-outline-secondary" type="button" data-copiar="pix-chave">Copiar</button>
+              </div>
+
+              <label class="form-label small text-secondary mb-1" for="pix-codigo">Pix copia-e-cola</label>
+              <textarea class="form-control font-monospace small mb-2" id="pix-codigo" rows="3" readonly></textarea>
+              <button class="btn btn-pix btn-sm w-100" type="button" data-copiar="pix-codigo">Copiar código Pix</button>
+
+              <p class="small text-secondary mb-0 mt-2">Titular: <span id="pix-titular">—</span> · <span id="pix-banco">—</span></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Coluna direita: sobre mim, viagem, motivo, etapas e fotos -->
+      <div class="col-12 col-lg-7">
+
+        <section id="sobre" class="mb-5">
+          <h2 class="h5 mb-3">Sobre mim</h2>
+          <div class="d-flex gap-3 align-items-start">
+            <!-- EDITE AQUI: troque pela sua foto -->
+            <img class="foto-perfil border rounded" src="./assets/fotos/perfil-exemplo.svg" width="600" height="600" alt="Foto do Breno">
+            <div>
+              <!-- EDITE AQUI: texto sobre você -->
+              <p class="text-secondary mb-2">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus
+                posuere velit aliquet. Curabitur blandit tempus porttitor.
+              </p>
+              <p class="text-secondary mb-0">
+                <strong>Curso:</strong> Lorem ipsum · <strong>Universidade:</strong> Lorem ipsum · <strong>Cidade:</strong> Lorem ipsum
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="galeria" class="mb-5">
+          <h2 class="h5 mb-3">Galeria</h2>
+          <div class="fotos" id="galeria-fotos"></div>
+        </section>
+
+        <section id="viagem" class="mb-5">
+          <h2 class="h5 mb-3">Sobre a viagem</h2>
+          <!-- EDITE AQUI: dados da viagem -->
+          <dl class="row small mb-2">
+            <dt class="col-4 col-sm-3 fw-normal text-secondary">Universidade</dt><dd class="col-8 col-sm-9">Lorem Ipsum University</dd>
+            <dt class="col-4 col-sm-3 fw-normal text-secondary">Cidade</dt><dd class="col-8 col-sm-9">Lorem, Polônia</dd>
+            <dt class="col-4 col-sm-3 fw-normal text-secondary">Período</dt><dd class="col-8 col-sm-9">Fevereiro a julho de 2027</dd>
+            <dt class="col-4 col-sm-3 fw-normal text-secondary">Programa</dt><dd class="col-8 col-sm-9">Erasmus+</dd>
+          </dl>
+          <p class="text-secondary mb-0">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis.
+            Cras mattis consectetur purus sit amet fermentum. Aenean lacinia bibendum nulla sed consectetur.
+          </p>
+        </section>
+
+        <section id="motivo" class="mb-5">
+          <h2 class="h5 mb-3">Por que estou pedindo ajuda</h2>
+          <!-- EDITE AQUI: sua motivação -->
+          <p class="text-secondary">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sagittis lacus vel augue laoreet rutrum
+            faucibus dolor auctor. <strong>Duis mollis, est non commodo luctus</strong>, nisi erat porttitor ligula.
+          </p>
+          <p class="text-secondary mb-0">
+            Maecenas faucibus mollis interdum. Etiam porta sem malesuada magna mollis euismod.
+            Nullam id dolor id nibh ultricies vehicula ut id elit.
+          </p>
+        </section>
+
+        <section id="etapas" class="mb-5">
+          <h2 class="h5 mb-1">Etapas do intercâmbio</h2>
+          <p class="small text-secondary mb-3" id="etapas-resumo"></p>
+          <div class="card">
+            <div class="card-body pb-2" id="etapa-atual"></div>
+            <ol class="list-group list-group-flush etapas" id="lista-etapas" aria-label="Etapas do intercâmbio"></ol>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+
+    <hr class="my-4 my-lg-5">
+
+    <!-- Orçamento e prestação de contas -->
+    <section id="orcamento" class="mb-5">
+      <h2 class="h5 mb-1">Orçamento previsto</h2>
+      <p class="small text-secondary mb-3">Todos os custos estimados do intercâmbio, por categoria.</p>
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="grafico"><canvas id="grafico-orcamento" role="img" aria-label="Gráfico do orçamento por categoria"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-8">
+          <div class="table-responsive">
+            <table class="table table-sm align-middle small mb-0">
+              <thead><tr><th scope="col">Item</th><th scope="col" class="text-end">Previsto</th></tr></thead>
+              <tbody id="tabela-orcamento"></tbody>
+              <tfoot><tr><th>Total</th><th class="text-end" id="total-orcamento">—</th></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contas">
+      <h2 class="h5 mb-1">Prestação de contas</h2>
+      <p class="small text-secondary mb-3">Cada gasto pago com o dinheiro doado, comparado ao valor previsto.</p>
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <div class="table-responsive">
+            <table class="table table-sm align-middle small mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Descrição</th>
+                  <th scope="col" class="text-end">Previsto</th>
+                  <th scope="col" class="text-end">Pago</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-contas"></tbody>
+              <tfoot><tr><th colspan="3">Total pago com doações</th><th class="text-end" id="total-contas">—</th></tr></tfoot>
+            </table>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="card mb-3">
+            <div class="card-body">
+              <h3 class="h6 mb-3">Pago por categoria</h3>
+              <div id="categorias-contas"></div>
+            </div>
+          </div>
+          <div class="alert alert-light border small mb-0" role="note">
+            <!-- EDITE AQUI: política para valores excedentes -->
+            <strong>Compromisso de transparência.</strong> Política para valores que ultrapassarem a meta
+            ou em caso de cancelamento da viagem: a definir.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-4 my-lg-5">
+
+    <!-- Doadores e contato -->
+    <div class="row g-4">
+
+      <div class="col-12 col-lg-8" id="doacoes">
+        <h2 class="h5 mb-1">Quem já apoiou</h2>
+        <p class="small text-secondary mb-3" id="doacoes-resumo"></p>
+
+        <div class="alert alert-light border small mb-3" role="note">
+          <strong>As doações entram na lista manualmente.</strong> Pode levar algumas horas até que a
+          sua apareça aqui. Os nomes aparecem abreviados; se preferir aparecer como Anônimo, é só me avisar.
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-12 col-sm-7">
+            <label class="visually-hidden" for="busca-doacoes">Buscar doação pelo nome</label>
+            <input class="form-control form-control-sm" id="busca-doacoes" type="search" placeholder="Buscar por nome" autocomplete="off">
+          </div>
+          <div class="col-12 col-sm-5">
+            <label class="visually-hidden" for="ordem-doacoes">Ordenar a lista de doações</label>
+            <select class="form-select form-select-sm" id="ordem-doacoes">
+              <option value="data-desc" selected>Data: mais recente primeiro</option>
+              <option value="data-asc">Data: mais antiga primeiro</option>
+              <option value="nome-asc">Nome: A-Z</option>
+              <option value="nome-desc">Nome: Z-A</option>
+              <option value="valor-desc">Valor: maior primeiro</option>
+              <option value="valor-asc">Valor: menor primeiro</option>
+            </select>
+          </div>
+        </div>
+
+        <ul class="list-group mb-3" id="lista-doacoes" aria-live="polite"></ul>
+
+        <nav class="d-flex justify-content-center" aria-label="Paginação da lista de doações">
+          <ul class="pagination pagination-sm mb-0" id="paginacao"></ul>
+        </nav>
+      </div>
+
+      <div class="col-12 col-lg-4" id="contato">
+        <h2 class="h5 mb-3">Contato</h2>
+        <div class="d-grid gap-2">
+          <a class="btn btn-outline-dark btn-sm" data-contato="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-outline-dark btn-sm" data-contato="email" href="#">E-mail</a>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="border-top py-4 mt-4">
+    <div class="container-xl">
+      <div class="row g-4">
+
+        <div class="col-12 col-lg-4">
+          <p class="small fw-semibold mb-1">Erasmus 2027 · Rumo à Polônia</p>
+          <p class="small text-secondary mb-0">Vaquinha organizada por <span data-config="nome">Breno</span> para o intercâmbio Erasmus+.</p>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <p class="small fw-semibold mb-2">Nesta página</p>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-1"><a class="link-dark" href="#etapas">Etapas do intercâmbio</a></li>
+            <li class="mb-1"><a class="link-dark" href="#orcamento">Orçamento previsto</a></li>
+            <li class="mb-1"><a class="link-dark" href="#contas">Prestação de contas</a></li>
+            <li><a class="link-dark" href="#doacoes">Quem já apoiou</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <p class="small fw-semibold mb-2">Links</p>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-1">
+              <span class="text-secondary">LinkedIn:</span>
+              <a class="link-dark text-break" data-contato="linkedin" data-contato-texto href="#" target="_blank" rel="noopener"></a>
+            </li>
+            <li class="mb-1">
+              <span class="text-secondary">E-mail:</span>
+              <a class="link-dark text-break" data-contato="email" data-contato-texto href="#"></a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <p class="small text-secondary border-top mt-4 pt-3 mb-0">
+        Encontrou algum problema na página? Me avise por <a class="link-dark" data-contato="email" href="#">e-mail</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

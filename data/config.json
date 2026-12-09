@@ -1,0 +1,28 @@
+{
+  "nome": "Breno de Carvalho",
+  "planilha": {
+    "resumo": "",
+    "etapas": "",
+    "gastos": "",
+    "doacoes": ""
+  },
+  "pix": {
+    "chave": "00000000-0000-0000-0000-000000000000",
+    "copiaCola": "00020126580014BR.GOV.BCB.PIX0136EXEMPLO-SUBSTITUA-PELO-CODIGO-DO-BANCO5204000053039865802BR5913NOME EXEMPLO6009SAO PAULO62070503***6304ABCD",
+    "titular": "Breno de Carvalho",
+    "banco": "Banco do Brasil",
+    "qrcode": "assets/pix-qrcode-exemplo.svg"
+  },
+  "contatos": {
+    "email": "seu-email@exemplo.com",
+    "linkedin": "https://www.linkedin.com/in/seu-perfil"
+  },
+  "fotos": [
+    { "arquivo": "assets/fotos/exemplo-1.svg", "legenda": "Lorem ipsum dolor sit amet" },
+    { "arquivo": "assets/fotos/exemplo-2.svg", "legenda": "Consectetur adipiscing elit" },
+    { "arquivo": "assets/fotos/exemplo-3.svg", "legenda": "Sed do eiusmod tempor" },
+    { "arquivo": "assets/fotos/exemplo-4.svg", "legenda": "Ut enim ad minim veniam" },
+    { "arquivo": "assets/fotos/exemplo-5.svg", "legenda": "Quis nostrud exercitation" },
+    { "arquivo": "assets/fotos/exemplo-6.svg", "legenda": "Duis aute irure dolor" }
+  ]
+}

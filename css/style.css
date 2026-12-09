@@ -1,0 +1,241 @@
+/* Ajustes mínimos sobre o Bootstrap.
+   Cores só em detalhes: União Europeia (azul/amarelo), Brasil (verde) e Polônia (vermelho). */
+
+:root {
+  --ue-azul: #003399;
+  --ue-azul-escuro: #00267a;
+  --ue-amarelo: #ffcc00;
+  --br-verde: #009c3b;
+  --pl-vermelho: #dc143c;
+
+  --cor-borda: #dee2e6;
+  --raio-foto: 0.375rem;
+  --sombra-foto: 0 10px 22px rgba(0, 0, 0, 0.14);
+  --sombra-foto-em-foco: 0 16px 32px rgba(0, 0, 0, 0.2);
+}
+
+body {
+  background-color: #fff;
+}
+
+/* Faixa fina com as cores do Brasil, da UE e da Polônia, logo abaixo do menu */
+.faixa-cores {
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--br-verde) 0 25%,
+    var(--ue-amarelo) 25% 50%,
+    var(--ue-azul) 50% 75%,
+    var(--pl-vermelho) 75% 100%);
+}
+
+#pix-qr {
+  max-width: 200px;
+}
+
+.progress {
+  height: 12px;
+}
+
+.progress-bar {
+  background-color: var(--br-verde);
+  transition: width 1s ease;
+}
+
+/* Botão principal do Pix no azul da UE */
+.btn-pix {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--ue-azul);
+  --bs-btn-border-color: var(--ue-azul);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--ue-azul-escuro);
+  --bs-btn-hover-border-color: var(--ue-azul-escuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--ue-azul-escuro);
+  --bs-btn-active-border-color: var(--ue-azul-escuro);
+}
+
+/* Destaques do texto ficam na cor normal, mesmo em parágrafo secundário */
+.text-secondary strong,
+.text-secondary a {
+  color: var(--bs-body-color);
+}
+
+/* Contagem regressiva para o embarque */
+.contagem {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.contagem-bloco {
+  padding: 0.45rem 0.25rem;
+  text-align: center;
+  background-color: #f8f9fa;
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.375rem;
+}
+
+/* `tabular-nums` mantém a largura dos dígitos: os números não pulam a cada segundo */
+.contagem-valor {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.contagem-rotulo {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--bs-secondary-color);
+}
+
+/* Sobre mim */
+.foto-perfil {
+  flex: 0 0 auto;
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+}
+
+/* Etapas do intercâmbio */
+.etapa-posicao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bs-secondary-color);
+  background-color: var(--bs-secondary-bg);
+  border-radius: 50%;
+}
+
+.etapa--concluido .etapa-posicao { background-color: var(--br-verde); color: #fff; }
+.etapa--andamento .etapa-posicao { background-color: var(--ue-amarelo); color: #5c4700; }
+.etapa--andamento { background-color: #fffbea; }
+
+.etapa-status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.etapa-status--concluido { background-color: #e3f5ea; color: #00702a; }
+.etapa-status--andamento { background-color: #fff3bf; color: #7a5c00; }
+.etapa-status--pendente { background-color: var(--bs-secondary-bg); color: var(--bs-secondary-color); }
+
+/* Orçamento e prestação de contas */
+.grafico {
+  position: relative;
+  height: 260px;
+}
+
+.valor {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.linha-categoria td {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+.item-orcamento td:first-child {
+  padding-left: 1.25rem;
+}
+
+.marcador-cor {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 2px;
+  margin-right: 0.4rem;
+}
+
+.categoria-pagamento + .categoria-pagamento {
+  margin-top: 0.85rem;
+}
+
+.categoria-pagamento .progress {
+  height: 6px;
+}
+
+/* `min-width: 0` deixa o nome quebrar em vez de empurrar o valor para fora */
+.doacao-nome {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Fotos no celular: duas colunas */
+.fotos {
+  columns: 2;
+  column-gap: 0.5rem;
+}
+
+.fotos figure {
+  break-inside: avoid;
+  margin: 0 0 0.5rem;
+}
+
+.fotos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--raio-foto);
+}
+
+.fotos figcaption {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--bs-secondary-color);
+  padding: 0.35rem 0.1rem 0;
+}
+
+/*
+ * A partir do desktop a coluna de doação acompanha a rolagem da página.
+ * Se o bloco for mais alto que a janela, o js ajusta o `top` para que a base
+ * dele pare na base da tela em vez do topo.
+ */
+@media (min-width: 992px) {
+  .coluna-adesiva {
+    position: sticky;
+    top: 1rem;
+  }
+
+  /* Fotos retas, em grade, com moldura branca */
+  .fotos {
+    columns: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .fotos figure {
+    margin: 0;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid var(--cor-borda);
+    border-radius: 2px;
+    box-shadow: var(--sombra-foto);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .fotos figure:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-foto-em-foco);
+  }
+
+  .fotos img {
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  .fotos figcaption {
+    padding: 0.4rem 0.15rem 0.1rem;
+  }
+}
