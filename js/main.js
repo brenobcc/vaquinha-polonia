@@ -5,11 +5,13 @@ import { renderizarEtapas } from './etapas.js';
 import { renderizarGastos } from './gastos.js';
 import { aplicarConfig, ativarBotoesDeCopia } from './pagina.js';
 import { calcularTotais, iniciarContagem, lerResumo, renderizarPainel } from './painel.js';
+import { iniciarTema } from './tema.js';
 import { mostrarErro } from './utils.js';
 
 document.addEventListener('DOMContentLoaded', iniciar);
 
 async function iniciar() {
+  iniciarTema();
   ativarBotoesDeCopia();
   ajustarColunaAdesiva();
 
@@ -19,9 +21,9 @@ async function iniciar() {
     aplicarConfig(config);
   } catch (erro) {
     console.error('[vaquinha] config', erro);
-    mostrarErro(document.getElementById('etapa-atual'));
+    mostrarErro(document.getElementById('lista-etapas'));
     mostrarErro(document.getElementById('lista-doacoes'));
-    ['tabela-orcamento', 'tabela-contas'].forEach((id) => mostrarErro(celulaDeErro(id)));
+    mostrarErro(celulaDeErro('tabela-gastos'));
     return;
   }
 
@@ -35,10 +37,10 @@ async function iniciar() {
   });
 
   if (etapas.status === 'fulfilled') renderizarEtapas(etapas.value);
-  else mostrarErro(document.getElementById('etapa-atual'));
+  else mostrarErro(document.getElementById('lista-etapas'));
 
   if (gastos.status === 'fulfilled') renderizarGastos(gastos.value);
-  else ['tabela-orcamento', 'tabela-contas'].forEach((id) => mostrarErro(celulaDeErro(id)));
+  else mostrarErro(celulaDeErro('tabela-gastos'));
 
   if (doacoes.status === 'fulfilled') iniciarDoacoes(doacoes.value);
   else mostrarErro(document.getElementById('lista-doacoes'));

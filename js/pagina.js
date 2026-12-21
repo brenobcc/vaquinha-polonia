@@ -8,10 +8,9 @@ export function aplicarConfig(config) {
   });
 
   const pix = config.pix ?? {};
-  document.getElementById('pix-chave').value = pix.chave ?? '';
   document.getElementById('pix-codigo').value = pix.copiaCola ?? '';
-  document.getElementById('pix-titular').textContent = pix.titular || '—';
-  document.getElementById('pix-banco').textContent = pix.banco || '';
+  document.getElementById('pix-titular').textContent =
+    [pix.titular, pix.banco && `(${pix.banco})`].filter(Boolean).join(' ') || '—';
   if (pix.qrcode) document.getElementById('pix-qr').src = pix.qrcode;
 
   aplicarContatos(config.contatos ?? {});

@@ -7,15 +7,14 @@
     "doacoes": ""
   },
   "pix": {
-    "chave": "00000000-0000-0000-0000-000000000000",
-    "copiaCola": "00020126580014BR.GOV.BCB.PIX0136EXEMPLO-SUBSTITUA-PELO-CODIGO-DO-BANCO5204000053039865802BR5913NOME EXEMPLO6009SAO PAULO62070503***6304ABCD",
+    "copiaCola": "00020126650014br.gov.bcb.pix01367baadd3d-8c3f-498b-99e7-2781a623684d0203Pix5204000053039865802BR5925BRENO_DE_CARVALHO_CORREIA6011SAO_GONCALO62220518Intercambiopolonia63040933",
     "titular": "Breno de Carvalho",
-    "banco": "Banco do Brasil",
-    "qrcode": "assets/pix-qrcode-exemplo.svg"
+    "banco": "Banco do Brasil - ***.736.***-**",
+    "qrcode": "assets/qrcode-pix-breno.png"
   },
   "contatos": {
-    "email": "seu-email@exemplo.com",
-    "linkedin": "https://www.linkedin.com/in/seu-perfil"
+    "email": "brenocc@id.uff.br",
+    "linkedin": "https://www.linkedin.com/in/brenodecarvalho"
   },
   "fotos": [
     { "arquivo": "assets/fotos/exemplo-1.svg", "legenda": "Lorem ipsum dolor sit amet" },

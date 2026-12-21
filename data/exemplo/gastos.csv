@@ -1,11 +1,11 @@
-categoria,descricao,previsto,pago,data_pagamento
-Passagens,Passagem aérea de ida,"4.500,00","4.320,00",20/11/2026
-Passagens,Passagem aérea de volta,"4.000,00",,
-Documentação,Visto nacional de estudante,"450,00","450,00",05/10/2026
-Documentação,Passaporte,"260,00","260,00",10/09/2026
-Seguro,Seguro-saúde (6 meses),"1.800,00",,
-Moradia,Caução do alojamento,"1.500,00","1.500,00",01/12/2026
-Moradia,Aluguel (6 meses),"9.000,00",,
-Alimentação,Alimentação (6 meses),"4.800,00",,
-Transporte,Transporte público local,"600,00",,
-Materiais,Material de estudo,"400,00",,
+descricao,previsto,pago
+Passagem aérea de ida,"4.500,00","4.320,00"
+Passagem aérea de volta,"4.000,00",
+Visto de estudante,"450,00","450,00"
+Passaporte,"260,00","260,00"
+Seguro-saúde (6 meses),"1.800,00",
+Caução do alojamento,"1.500,00","1.500,00"
+Aluguel (6 meses),"9.000,00",
+Alimentação (6 meses),"4.800,00",
+Transporte público local,"600,00",
+Material de estudo,"400,00",

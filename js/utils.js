@@ -3,12 +3,12 @@
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const percentual = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 const dataCurta = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
-const dataLonga = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+const dataNumerica = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
 export const formatarMoeda = (valor) => moeda.format(valor || 0);
 export const formatarPercentual = (valor) => `${percentual.format(valor || 0)}%`;
 export const formatarData = (data) => (data ? dataCurta.format(data) : '—');
-export const formatarDataLonga = (data) => (data ? dataLonga.format(data) : '');
+export const formatarDataNumerica = (data) => (data ? dataNumerica.format(data) : '');
 
 /**
  * Converte textos como "1.234,56", "R$ 1.234,56", "1234.56" ou "1,234.56" em número.
