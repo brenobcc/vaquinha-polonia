@@ -14,7 +14,8 @@
   },
   "contatos": {
     "email": "brenocc@id.uff.br",
-    "linkedin": "https://www.linkedin.com/in/brenodecarvalho"
+    "linkedin": "https://www.linkedin.com/in/brenodecarvalho",
+    "lattes": "https://busca-cv-lattes.cnpq.br/curriculo/2589137713363026"
   },
   "fotos": [
     { "arquivo": "assets/fotos/exemplo-1.svg", "legenda": "Lorem ipsum dolor sit amet" },

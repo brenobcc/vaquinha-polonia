@@ -20,9 +20,10 @@ export function aplicarConfig(config) {
 function aplicarContatos(contatos) {
   const enderecos = {
     linkedin: contatos.linkedin || '',
-    email: contatos.email ? `mailto:${contatos.email}` : ''
+    email: contatos.email ? `mailto:${contatos.email}` : '',
+    lattes: contatos.lattes || ''
   };
-  const textos = { linkedin: contatos.linkedin || '', email: contatos.email || '' };
+  const textos = { linkedin: contatos.linkedin || '', email: contatos.email || '', lattes: contatos.lattes || '' };
 
   document.querySelectorAll('[data-contato]').forEach((link) => {
     const tipo = link.dataset.contato;

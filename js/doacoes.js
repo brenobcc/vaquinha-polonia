@@ -1,5 +1,15 @@
-/* Lista de doações com ordenação e paginação. */
-import { escaparHtml, formatarData, formatarMoeda, parseData, parseValor } from './utils.js';
+/* Lista de doações com ordenação e paginação. Os nomes aparecem só com a inicial de cada palavra. */
+import { escaparHtml, formatarData, formatarMoeda, normalizar, parseData, parseValor } from './utils.js';
+
+/** "Breno Carvalho" vira "B**** C*******". Nome vazio aparece como "Anônimo". */
+export function mascararNome(nome) {
+  const limpo = String(nome ?? '').trim();
+  if (!limpo || normalizar(limpo) === 'anonimo') return 'Anônimo';
+  return limpo
+    .split(/\s+/)
+    .map((palavra) => palavra.charAt(0).toUpperCase() + '*'.repeat(palavra.length - 1))
+    .join(' ');
+}
 
 const POR_PAGINA = 8;
 
@@ -13,7 +23,7 @@ const ORDENACOES = {
 
 export function iniciarDoacoes(linhas) {
   estado.doacoes = linhas.map((l) => ({
-    nome: l.nome || 'Anônimo',
+    nome: mascararNome(l.nome),
     valor: parseValor(l.valor),
     data: parseData(l.data)
   }));

@@ -60,14 +60,6 @@ body {
   color: var(--bs-body-color);
 }
 
-/* Sobre mim */
-.foto-perfil {
-  flex: 0 0 auto;
-  width: 112px;
-  height: 112px;
-  object-fit: cover;
-}
-
 /* Etapas do intercâmbio */
 .etapa-posicao {
   display: inline-flex;

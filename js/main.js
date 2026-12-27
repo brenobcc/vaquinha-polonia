@@ -1,5 +1,5 @@
 /* Ponto de entrada: lê o config, carrega as tabelas e monta cada seção. */
-import { carregarConfig, carregarTabela, usaDadosDeExemplo } from './dados.js';
+import { carregarConfig, carregarTabela } from './dados.js';
 import { iniciarDoacoes } from './doacoes.js';
 import { renderizarEtapas } from './etapas.js';
 import { renderizarGastos } from './gastos.js';
@@ -26,8 +26,6 @@ async function iniciar() {
     mostrarErro(celulaDeErro('tabela-gastos'));
     return;
   }
-
-  document.getElementById('aviso-exemplo').hidden = !usaDadosDeExemplo(config);
 
   const [resumo, etapas, gastos, doacoes] = await Promise.allSettled(
     ['resumo', 'etapas', 'gastos', 'doacoes'].map((nome) => carregarTabela(config, nome))

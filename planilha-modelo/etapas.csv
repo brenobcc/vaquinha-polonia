@@ -1,11 +1,8 @@
 ordem,etapa,status,data
-1,Aprovação no programa,concluido,15/06/2026
-2,Documentos da universidade,concluido,01/08/2026
-3,Passaporte,concluido,10/09/2026
-4,Solicitação do visto,andamento,
-5,Compra das passagens,andamento,
-6,Moradia,pendente,
-7,Seguro-saúde,pendente,
-8,Embarque,pendente,15/02/2027
-9,Chegada e matrícula,pendente,
-10,Retorno ao Brasil,pendente,
+1,Aprovação no programa,concluido,
+2,Entrega de documentos à faculdade,andamento,
+3,Recebimento da Carta de Aceite,andamento,
+4,Solicitação do Visto,pendente,
+5,Seguro Viagem,pendente,
+6,Alojamento estudantil,pendente,
+7,Compra das passagens,pendente,

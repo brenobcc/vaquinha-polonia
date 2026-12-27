@@ -1,7 +1,5 @@
-/* Carrega o config.json e as tabelas (planilha do Google publicada em CSV ou arquivos de exemplo). */
+/* Carrega o config.json e as tabelas (planilha do Google publicada em CSV ou arquivos de data/). */
 import { normalizar } from './utils.js';
-
-export const TABELAS = ['resumo', 'etapas', 'gastos', 'doacoes'];
 
 export async function carregarConfig() {
   const resposta = await fetch('data/config.json', { cache: 'no-cache' });
@@ -9,13 +7,11 @@ export async function carregarConfig() {
   return resposta.json();
 }
 
-/** Endereço de onde a tabela vem: o link da planilha, se configurado, ou o CSV de exemplo. */
+/** Endereço de onde a tabela vem: o link da planilha, se configurado, ou o CSV em data/. */
 export function urlDaTabela(config, nome) {
   const link = String(config.planilha?.[nome] ?? '').trim();
-  return link || `data/exemplo/${nome}.csv`;
+  return link || `data/${nome}.csv`;
 }
-
-export const usaDadosDeExemplo = (config) => TABELAS.some((nome) => !String(config.planilha?.[nome] ?? '').trim());
 
 export async function carregarTabela(config, nome) {
   const resposta = await fetch(urlDaTabela(config, nome), { cache: 'no-store' });
