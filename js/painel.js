@@ -48,12 +48,13 @@ export function renderizarPainel(totais) {
   });
 }
 
-/** Linha com quantos dias faltam para o embarque. */
+/** Linha do embarque: com uma data, conta os dias; com um texto, mostra o texto. */
 export function iniciarContagem(textoEmbarque) {
   const linha = document.getElementById('contagem');
   const embarque = parseData(textoEmbarque);
   if (!embarque) {
-    linha.hidden = true;
+    linha.textContent = String(textoEmbarque ?? '').trim();
+    linha.hidden = !linha.textContent;
     return;
   }
 
