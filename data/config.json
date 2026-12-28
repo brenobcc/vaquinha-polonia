@@ -18,11 +18,9 @@
     "lattes": "https://busca-cv-lattes.cnpq.br/curriculo/2589137713363026"
   },
   "fotos": [
-    { "arquivo": "assets/fotos/exemplo-1.svg", "legenda": "Lorem ipsum dolor sit amet" },
-    { "arquivo": "assets/fotos/exemplo-2.svg", "legenda": "Consectetur adipiscing elit" },
-    { "arquivo": "assets/fotos/exemplo-3.svg", "legenda": "Sed do eiusmod tempor" },
-    { "arquivo": "assets/fotos/exemplo-4.svg", "legenda": "Ut enim ad minim veniam" },
-    { "arquivo": "assets/fotos/exemplo-5.svg", "legenda": "Quis nostrud exercitation" },
-    { "arquivo": "assets/fotos/exemplo-6.svg", "legenda": "Duis aute irure dolor" }
+    { "arquivo": "assets/fotos/breno.jpg", "legenda": "No European Rover Challenge, na Polônia" },
+    { "arquivo": "assets/fotos/agh.jpg", "legenda": "Na AGH University of Krakow" },
+    { "arquivo": "assets/fotos/erc.jpg", "legenda": "Competição europeia de rovers espaciais" },
+    { "arquivo": "assets/fotos/polonia.jpg", "legenda": "Lembranças da Polônia" }
   ]
 }
