@@ -77,6 +77,37 @@ body {
   white-space: nowrap;
 }
 
+.gastos .table {
+  --bs-table-bg: transparent;
+}
+
+.gastos .table > :not(caption) > * > * {
+  padding: 0.5rem;
+}
+
+.gastos .table > :not(caption) > * > :first-child {
+  padding-left: 1rem;
+}
+
+.gastos .table > :not(caption) > * > :last-child {
+  padding-right: 1rem;
+}
+
+.gastos .table > thead th {
+  color: var(--bs-secondary-color);
+  font-weight: 400;
+}
+
+.gastos .table > :last-child > tr:last-child > * {
+  border-bottom-width: 0;
+}
+
+@media (max-width: 575.98px) {
+  .gastos .table {
+    font-size: 0.875rem;
+  }
+}
+
 .doacao-nome {
   flex: 1 1 auto;
   min-width: 0;
