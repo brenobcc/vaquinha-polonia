@@ -1,8 +1,10 @@
 ordem,etapa,status,data
 1,Aprovação no programa,concluido,
-2,Entrega de documentos à faculdade,andamento,
+2,Entrega de documentos à faculdade,concluido,
 3,Recebimento da Carta de Aceite,andamento,
 4,Solicitação do Visto,pendente,
 5,Seguro Viagem,pendente,
 6,Alojamento estudantil,pendente,
 7,Compra das passagens,pendente,
+8,Aprovação do visto, pendente,
+9,Intercâmbio, pendente,
