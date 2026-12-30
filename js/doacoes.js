@@ -1,7 +1,5 @@
-/* Lista de doações com ordenação e paginação. Os nomes aparecem só com a inicial de cada palavra. */
 import { escaparHtml, formatarData, formatarMoeda, normalizar, parseData, parseValor } from './utils.js';
 
-/** "Breno Carvalho" vira "B**** C*******". Nome vazio aparece como "Anônimo". */
 export function mascararNome(nome) {
   const limpo = String(nome ?? '').trim();
   if (!limpo || normalizar(limpo) === 'anonimo') return 'Anônimo';

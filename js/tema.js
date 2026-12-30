@@ -1,6 +1,3 @@
-/* Modo noturno: usa o tema escuro do Bootstrap (data-bs-theme) e lembra a escolha no navegador.
-   O tema inicial é aplicado por um script no <head> do index.html, antes de a página aparecer. */
-
 const CHAVE = 'tema';
 const preferenciaDoSistema = matchMedia('(prefers-color-scheme: dark)');
 
@@ -11,7 +8,7 @@ function lerEscolhaSalva() {
 }
 
 function salvarEscolha(tema) {
-  try { localStorage.setItem(CHAVE, tema); } catch { /* navegação privada: só não lembra */ }
+  try { localStorage.setItem(CHAVE, tema); } catch {}
 }
 
 function aplicarTema(tema) {
@@ -38,7 +35,6 @@ export function iniciarTema() {
     aplicarTema(novo);
   });
 
-  // Se a pessoa nunca escolheu, acompanha o tema do sistema quando ele muda
   preferenciaDoSistema.addEventListener('change', (e) => {
     const salvo = lerEscolhaSalva();
     if (salvo !== 'dark' && salvo !== 'light') aplicarTema(e.matches ? 'dark' : 'light');

@@ -1,6 +1,3 @@
-/* Ajustes mínimos sobre o Bootstrap.
-   Cores só em detalhes: União Europeia (azul/amarelo), Brasil (verde) e Polônia (vermelho). */
-
 :root {
   --ue-azul: #003399;
   --ue-azul-escuro: #00267a;
@@ -18,7 +15,6 @@ body {
   background-color: var(--bs-body-bg);
 }
 
-/* Faixa fina com as cores do Brasil, da UE e da Polônia, logo abaixo do menu */
 .faixa-cores {
   height: 4px;
   background: linear-gradient(90deg,
@@ -41,7 +37,6 @@ body {
   transition: width 1s ease;
 }
 
-/* Botão principal do Pix no azul da UE */
 .btn-pix {
   --bs-btn-color: #fff;
   --bs-btn-bg: var(--ue-azul);
@@ -54,13 +49,11 @@ body {
   --bs-btn-active-border-color: var(--ue-azul-escuro);
 }
 
-/* Destaques do texto ficam na cor normal, mesmo em parágrafo secundário */
 .text-secondary strong,
 .text-secondary a {
   color: var(--bs-body-color);
 }
 
-/* Etapas do intercâmbio */
 .etapa-posicao {
   display: inline-flex;
   align-items: center;
@@ -79,19 +72,40 @@ body {
 .etapa--andamento .etapa-posicao { background-color: var(--ue-amarelo); color: #5c4700; }
 .etapa--andamento { background-color: rgba(255, 204, 0, 0.08); }
 
-/* Valores alinhados nas tabelas e listas */
 .valor {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-/* `min-width: 0` deixa o nome quebrar em vez de empurrar o valor para fora */
 .doacao-nome {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-/* Fotos em grade de duas colunas, na ordem da lista */
+.logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.logos img {
+  min-width: 0;
+  height: auto;
+}
+
+.logo-uff {
+  width: 60px;
+  filter: brightness(0);
+}
+
+.logo-ata {
+  width: 56px;
+}
+
+[data-bs-theme="dark"] .logo-uff {
+  filter: none;
+}
+
 .fotos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -118,7 +132,6 @@ body {
   padding: 0.35rem 0.1rem 0;
 }
 
-/* Menu: o nome encolhe com reticências para o botão de tema caber na mesma linha */
 .navbar > .container-xl {
   flex-wrap: nowrap;
   gap: 0.75rem;
@@ -131,18 +144,12 @@ body {
   white-space: nowrap;
 }
 
-/*
- * A partir do desktop a coluna de doação acompanha a rolagem da página.
- * Se o bloco for mais alto que a janela, o js ajusta o `top` para que a base
- * dele pare na base da tela em vez do topo.
- */
 @media (min-width: 992px) {
   .coluna-adesiva {
     position: sticky;
     top: 1rem;
   }
 
-  /* No desktop as fotos ganham moldura, como na referência */
   .fotos {
     gap: 1rem;
   }
@@ -172,15 +179,12 @@ body {
   }
 }
 
-/* ---------------- Modo noturno ---------------- */
-
 .botao-tema {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
 }
 
-/* Mostra a lua no modo claro (para ativar o noturno) e o sol no modo noturno */
 .botao-tema .icone-sol,
 [data-bs-theme="dark"] .botao-tema .icone-lua { display: none; }
 [data-bs-theme="dark"] .botao-tema .icone-sol { display: inline; }
@@ -194,8 +198,6 @@ body {
   --sombra-foto-em-foco: 0 16px 32px rgba(0, 0, 0, 0.6);
 }
 
-
-/* No escuro, o botão contornado "dark" sumiria no fundo: usa tons claros */
 [data-bs-theme="dark"] .btn-outline-dark {
   --bs-btn-color: #dee2e6;
   --bs-btn-border-color: #6c757d;
@@ -207,5 +209,4 @@ body {
   --bs-btn-active-border-color: #f8f9fa;
 }
 
-/* O QR code precisa de fundo branco para ser lido pela câmera */
 [data-bs-theme="dark"] #pix-qr { background-color: #fff; }

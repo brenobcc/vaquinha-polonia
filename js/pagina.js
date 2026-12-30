@@ -1,4 +1,3 @@
-/* Partes que vêm do data/config.json: nome, Pix, contatos e galeria. */
 import { escaparHtml } from './utils.js';
 
 export function aplicarConfig(config) {
@@ -50,7 +49,6 @@ function renderizarGaleria(fotos) {
     </figure>`).join('');
 }
 
-/** Botões "Copiar" do Pix. */
 export function ativarBotoesDeCopia() {
   document.querySelectorAll('[data-copiar]').forEach((botao) => {
     const textoOriginal = botao.textContent;

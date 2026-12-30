@@ -1,4 +1,3 @@
-/* Tabela de gastos: valor previsto de cada item e quanto já foi pago com as doações. */
 import { escaparHtml, formatarMoeda, parseValor } from './utils.js';
 
 export function renderizarGastos(linhas) {

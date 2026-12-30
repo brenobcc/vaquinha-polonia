@@ -1,7 +1,5 @@
-/* Resumo financeiro (meta, arrecadado, restante e saldo) e dias até o embarque. */
 import { formatarDataNumerica, formatarMoeda, formatarPercentual, normalizar, parseData, parseValor, somar } from './utils.js';
 
-/** A aba "resumo" é uma lista chave/valor; vira um objeto { meta: '...', embarque: '...' }. */
 export function lerResumo(linhas) {
   return Object.fromEntries(linhas.map((l) => [normalizar(l.chave), l.valor ?? '']));
 }
@@ -48,7 +46,6 @@ export function renderizarPainel(totais) {
   });
 }
 
-/** Linha do embarque: com uma data, conta os dias; com um texto, mostra o texto. */
 export function iniciarContagem(textoEmbarque) {
   const linha = document.getElementById('contagem');
   const embarque = parseData(textoEmbarque);

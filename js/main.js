@@ -1,4 +1,3 @@
-/* Ponto de entrada: lê o config, carrega as tabelas e monta cada seção. */
 import { carregarConfig, carregarTabela } from './dados.js';
 import { iniciarDoacoes } from './doacoes.js';
 import { renderizarEtapas } from './etapas.js';
@@ -52,7 +51,6 @@ async function iniciar() {
   ajustarColunaAdesiva();
 }
 
-/** Em tabelas, a mensagem de erro precisa ficar dentro de uma célula. */
 function celulaDeErro(idCorpo) {
   const corpo = document.getElementById(idCorpo);
   const colunas = corpo.closest('table').querySelectorAll('thead th').length;
@@ -60,10 +58,6 @@ function celulaDeErro(idCorpo) {
   return corpo.querySelector('td');
 }
 
-/**
- * Se a coluna da esquerda for mais alta que a janela, o `top` fica negativo:
- * assim ela rola até mostrar o fim (o Pix) e só então para.
- */
 function ajustarColunaAdesiva() {
   const coluna = document.querySelector('.coluna-adesiva');
   if (!coluna) return;

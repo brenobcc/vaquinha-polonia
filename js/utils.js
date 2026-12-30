@@ -1,5 +1,3 @@
-/* Funções de formatação e leitura de valores usadas em todo o site. */
-
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const percentual = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 const dataCurta = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -10,10 +8,6 @@ export const formatarPercentual = (valor) => `${percentual.format(valor || 0)}%`
 export const formatarData = (data) => (data ? dataCurta.format(data) : '—');
 export const formatarDataNumerica = (data) => (data ? dataNumerica.format(data) : '');
 
-/**
- * Converte textos como "1.234,56", "R$ 1.234,56", "1234.56" ou "1,234.56" em número.
- * A planilha do Google publica os números no formato do idioma dela, por isso aceitamos os dois.
- */
 export function parseValor(texto) {
   if (typeof texto === 'number') return texto;
   let s = String(texto ?? '').replace(/[^\d,.-]/g, '');
@@ -36,7 +30,6 @@ export function parseValor(texto) {
   return Number.isFinite(numero) ? numero : 0;
 }
 
-/** Aceita "2026-11-20", "20/11/2026" e, opcionalmente, um horário "08:00" no fim. */
 export function parseData(texto) {
   const s = String(texto ?? '').trim();
   if (!s) return null;
@@ -53,7 +46,6 @@ export function parseData(texto) {
   return null;
 }
 
-/** Minúsculas e sem acentos, para comparar textos. */
 export function normalizar(texto) {
   return String(texto ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
@@ -64,7 +56,6 @@ export function escaparHtml(texto) {
 
 export const somar = (lista, campo) => lista.reduce((total, item) => total + parseValor(item[campo]), 0);
 
-/** Mostra uma mensagem de erro dentro de um elemento. */
 export function mostrarErro(elemento, mensagem = 'Não foi possível carregar estes dados agora. Tente recarregar a página.') {
   if (!elemento) return;
   elemento.innerHTML = `<div class="alert alert-warning small mb-0">${escaparHtml(mensagem)}</div>`;

@@ -1,4 +1,3 @@
-/* Lista das etapas do intercâmbio: concluídas (✓), em andamento e pendentes. */
 import { escaparHtml, formatarData, normalizar, parseData } from './utils.js';
 
 function lerStatus(texto) {

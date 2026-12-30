@@ -1,4 +1,3 @@
-/* Carrega o config.json e as tabelas (planilha do Google publicada em CSV ou arquivos de data/). */
 import { normalizar } from './utils.js';
 
 export async function carregarConfig() {
@@ -7,7 +6,6 @@ export async function carregarConfig() {
   return resposta.json();
 }
 
-/** Endereço de onde a tabela vem: o link da planilha, se configurado, ou o CSV em data/. */
 export function urlDaTabela(config, nome) {
   const link = String(config.planilha?.[nome] ?? '').trim();
   return link || `data/${nome}.csv`;
@@ -23,9 +21,6 @@ export async function carregarTabela(config, nome) {
   return csvParaObjetos(texto);
 }
 
-/* ---------------- CSV ---------------- */
-
-/** Lê um CSV (com suporte a aspas, vírgulas e quebras de linha dentro dos campos). */
 export function lerCSV(texto) {
   const linhas = [];
   let linha = [];
@@ -57,7 +52,6 @@ export function lerCSV(texto) {
   return linhas;
 }
 
-/** Transforma o CSV em objetos usando o cabeçalho (sem acentos, minúsculo, espaços viram "_"). */
 export function csvParaObjetos(texto) {
   const [cabecalho, ...linhas] = lerCSV(texto);
   if (!cabecalho) return [];
