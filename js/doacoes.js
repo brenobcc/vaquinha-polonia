@@ -13,14 +13,14 @@ const POR_PAGINA = 8;
 
 const estado = { doacoes: [], ordem: 'data-desc', pagina: 1 };
 
-const tempo = (d) => d.data?.getTime() ?? 0;
 const ORDENACOES = {
-  'data-desc': (a, b) => tempo(b) - tempo(a),
-  'valor-desc': (a, b) => b.valor - a.valor
+  'data-desc': (a, b) => b.linha - a.linha,
+  'valor-desc': (a, b) => b.valor - a.valor || b.linha - a.linha
 };
 
 export function iniciarDoacoes(linhas) {
-  estado.doacoes = linhas.map((l) => ({
+  estado.doacoes = linhas.map((l, linha) => ({
+    linha,
     nome: mascararNome(l.nome),
     valor: parseValor(l.valor),
     data: parseData(l.data)
